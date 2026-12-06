@@ -193,6 +193,13 @@
 
 ## Diagnostics
 
+* **`sirSummary()` explains a misplaced `runSIR()` result.** Passing the
+  object returned by `runSIR()`, which is already the summary, failed with
+  "Assertion on 'resampledMat' failed: Must store numerics". It now says that
+  the object is the summary and shows how to recompute it from
+  `attr(sir, "resampledMat")`. A data frame with non-numeric columns is
+  rejected with the names of those columns.
+
 * **The importance-weight degeneracy warning now separates two different
   problems.** It previously thresholded the ESS *fraction* and then advised
   "widen the proposal with the inflation controls, or raise `nSamples`" for

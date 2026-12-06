@@ -147,6 +147,22 @@ test_that(".sirPercentileLabels reproduces PsN's percentile set", {
   )
 })
 
+test_that("sirSummary explains that a runSIR() result is already the summary", {
+  sir <- structure(
+    data.frame(param = c("tka", "tcl"), estimate = c(0.45, 1)),
+    class = c("nlmixr2SIR", "data.frame")
+  )
+  expect_error(sirSummary(sir, NULL), "already the SIR summary")
+  expect_error(sirSummary(sir, NULL), "resampledMat", fixed = TRUE)
+})
+
+test_that("sirSummary names the non-numeric columns of a data frame", {
+  df <- data.frame(param = c("a", "b"), tka = c(0.4, 0.5), id = c("x", "y"))
+  expect_error(sirSummary(df, NULL), "Non-numeric columns")
+  expect_error(sirSummary(df, NULL), "param")
+  expect_error(sirSummary(df, NULL), "id")
+})
+
 test_that("sirSummary reports both mean and median", {
   skip_on_cran()
   s <- sirSummary(iter1()$resampledMat, theoFit())

@@ -106,7 +106,21 @@
 #'   covariance, correlation, and standard-deviation/correlation matrices.
 #' @export
 sirSummary <- function(resampledMat, fit) {
+  if (inherits(resampledMat, "nlmixr2SIR")) {
+    cli::cli_abort(c(
+      "{.arg resampledMat} is the result of {.fn runSIR}, which is already the SIR summary.",
+      "i" = "Print it to see the summary.",
+      "i" = "To recompute the summary, pass its resampled vectors: {.code sirSummary(attr(sir, \"resampledMat\"), fit)}."
+    ))
+  }
   if (is.data.frame(resampledMat)) {
+    nonNumeric <- names(resampledMat)[!vapply(resampledMat, is.numeric, logical(1))]
+    if (length(nonNumeric) > 0L) {
+      cli::cli_abort(c(
+        "{.arg resampledMat} must contain only numeric parameter columns.",
+        "x" = "Non-numeric column{?s}: {.val {nonNumeric}}."
+      ))
+    }
     resampledMat <- as.matrix(resampledMat)
   }
   checkmate::assertMatrix(resampledMat, mode = "numeric", min.rows = 2L)
