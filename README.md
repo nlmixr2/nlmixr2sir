@@ -460,6 +460,11 @@ et al](https://link.springer.com/article/10.1007/s10928-016-9487-8). The technic
   Improving the estimation of parameter uncertainty distributions in nonlinear
   mixed effects models using sampling importance resampling. *Journal of
   Pharmacokinetics and Pharmacodynamics*, 43(6), 583-596.
+  <https://doi.org/10.1007/s10928-016-9487-8>
+* Dosne, A.-G., Bergstrand, M., & Karlsson, M.O. (2017). An automated
+  sampling importance resampling procedure for estimating parameter
+  uncertainty. *Journal of Pharmacokinetics and Pharmacodynamics*, 44(6),
+  509-520. <https://doi.org/10.1007/s10928-017-9542-0>
 
 For a fuller worked example, see the package vignette:
 `vignette("runSIR", package = "nlmixr2sir")`.
@@ -474,3 +479,13 @@ diagnostics, and the deliberate differences from PsN -- see
 `nlmixr2sir` is based on the [PsN implementation](https://github.com/UUPharmacometrics/PsN/releases/download/v5.7.0/sir_userguide.pdf) written by Lars Lindbom, 
 Niclas Jonsson, Pontus Pihlgren, Mats Karlsson, Andrew Hooker, Kajsa Harling, 
 Rikard Nordgren and Svetlana Freiberga.
+
+Some code is ported directly from PsN rather than reimplemented: the
+dOFV-versus-chi-square convergence diagnostic (`R/sir-convergence.R`) and the
+per-parameter interval and RSE/correlation diagnostics (`R/sir-diagnostics.R`)
+are R ports of PsN's
+[`R-scripts/sir_default.R`](https://github.com/UUPharmacometrics/PsN/blob/master/R-scripts/sir_default.R),
+and the numerical tests use oracle values taken from PsN's own unit tests.
+PsN is distributed under the GNU General Public License, version 2 or (at your
+option) any later version, which permits this reuse in `nlmixr2sir` under
+GPL (>= 3).
